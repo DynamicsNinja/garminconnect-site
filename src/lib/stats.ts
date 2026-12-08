@@ -17,7 +17,7 @@ export const STATS_URL = process.env.STATS_URL ?? "https://garmin.ficdev.xyz/mcp
 /** null when the MCP server can't be reached or answers with something else; the page shows that state instead of failing. */
 export async function fetchStats(url = STATS_URL): Promise<Stats | null> {
   try {
-    const res = await fetch(url, { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) });
+    const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
     if (!res.ok) return null;
     const s = (await res.json()) as Stats;
     return typeof s.users === "number" && Array.isArray(s.daily) && Array.isArray(s.clients) ? s : null;

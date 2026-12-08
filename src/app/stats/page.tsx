@@ -6,7 +6,9 @@ import { busiestDay, dayLabel, fetchStats, nextMilestone, type Stats } from "@/l
 import { TrendChart } from "./TrendChart";
 import styles from "./stats.module.css";
 
-export const revalidate = 300;
+// Rendered per request: the connector already caches the counts for 5 minutes, and stacking Next's
+// stale-while-revalidate caches on top made each reload show an older number before the current one.
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   return pageMeta({ title: "Usage stats", description: "How many people use the hosted Garmin connector for Claude, per day and per app. Counts only, updated every 5 minutes.", path: "/stats" });
